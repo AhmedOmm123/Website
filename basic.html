@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصتنا التعليمية - تسجيل الدخول وإنشاء الحساب</title>
+    <!-- استدعاء مكتبة FontAwesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(-45deg, #000000, #130022, #3b0066, #000000);
+            background-size: 400% 400%;
+            animation: gradientAnimation 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* حاوية صورة المستر أعلى اليسار */
+        .teacher-corner {
+            position: absolute;
+            top: 25px;       
+            left: 25px;      
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center; 
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 95px;    
+            height: 95px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #9b59b6; 
+            box-shadow: 0 4px 20px rgba(155, 89, 182, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .teacher-corner:hover .profile-img {
+            transform: scale(1.08) rotate(-5deg);
+            border-color: #a855f7;
+            box-shadow: 0 6px 25px rgba(168, 85, 247, 0.6);
+        }
+
+        /* تنسيق اسم المستر المتحرك */
+        .teacher-name {
+            font-size: 15px;
+            font-weight: 700;
+            margin-top: 10px;
+            letter-spacing: 0.8px;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            background: linear-gradient(120deg, #ffffff, #d6a2e8, #a855f7, #ffffff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shineText 4s linear infinite;
+            filter: drop-shadow(0 2px 4px rgba(155, 89, 182, 0.3));
+            transition: all 0.3s ease;
+        }
+
+        /* تنسيق العبارة أعلى اليمين */
+        .slogan-corner {
+            position: absolute;
+            top: 45px;       
+            right: 35px;     
+            z-index: 100;
+            user-select: none;
+        }
+
+        .slogan-text {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            background: linear-gradient(120deg, #a855f7, #ffffff, #6366f1, #a855f7);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shineText 5s linear infinite;
+            filter: drop-shadow(0 2px 10px rgba(99, 102, 241, 0.4));
+        }
+
+        @keyframes shineText {
+            to { background-position: 200% center; }
+        }
+
+        /* الكارت الرئيسي (Glassmorphism) المشترك للدخول والتسجيل */
+        .auth-container {
+            background: rgba(255, 255, 255, 0.08); 
+            backdrop-filter: blur(16px); 
+            -webkit-backdrop-filter: blur(16px);
+            padding: 40px 35px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.15); 
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 30px rgba(155, 89, 182, 0.15);
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            z-index: 10;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+
+        h2 {
+            color: #ffffff;
+            margin-bottom: 25px;
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #d6a2e8; 
+            font-size: 14px;
+            font-weight: 600;
+            padding-right: 5px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            right: 15px;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 16px;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 13px 45px 13px 15px; 
+            background: rgba(255, 255, 255, 0.05); 
+            border: 1.5px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            font-size: 15px;
+            color: #ffffff;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #a855f7;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+        }
+
+        .submit-btn, .logout-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #a855f7, #6366f1);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(168, 85, 247, 0.3);
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            transform: translateY(-2px);
+        }
+
+        /* روابط التبديل بين الحسابات */
+        .switch-text {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        .switch-link {
+            color: #a855f7;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .switch-link:hover {
+            color: #d6a2e8;
+        }
+
+        /* رسائل الخطأ أو النجاح */
+        .message {
+            font-size: 13px;
+            margin-top: 10px;
+            font-weight: 600;
+            display: none;
+        }
+        .error-msg { color: #ff4d4d; }
+        .success-msg { color: #2ecc71; }
+
+        /* حاوية لوحة التحكم بعد الدخول نجاح */
+        .dashboard-container {
+            display: none;
+            background: rgba(255, 255, 255, 0.08); 
+            backdrop-filter: blur(16px);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            z-index: 10;
+            color: white;
+        }
+
+        .user-email {
+            color: #d6a2e8;
+            font-weight: bold;
+            margin: 20px 0;
+            font-size: 18px;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.3);
+        }
+        .logout-btn:hover {
+            background: linear-gradient(135deg, #c0392b, #e74c3c);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- العبارة أعلى اليمين -->
+    <div class="slogan-corner">
+        <span class="slogan-text">اللغة في إيدك</span>
+    </div>
+
+    <!-- حاوية الصورة والاسم أعلى اليسار -->
+    <div class="teacher-corner">
+        <img src="https://cdn.discordapp.com/attachments/1200000000000000000/1263567890123456789/teacher_fixed.png" alt="صورة المستر" class="profile-img">
+        <span class="teacher-name">Mr~Ahmed Thabet</span>
+    </div>
+
+    <!-- 1️⃣ كارت تسجيل الدخول (Sign In) -->
+    <div class="auth-container" id="loginCard">
+        <h2>تسجيل الدخول للمنصة</h2>
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="loginEmail">البريد الإلكتروني</label>
+                <div class="input-wrapper">
+                    <input type="email" id="loginEmail" placeholder="ادخل بريدك الإلكتروني" required>
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+            </div>
+            <div class="input-group">
+                <label for="loginPassword">كلمة المرور</label>
+                <div class="input-wrapper">
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+            </div>
+            <div id="loginError" class="message error-msg"></div>
+            <button type="submit" class="submit-btn">دخول</button>
+        </form>
+        <p class="switch-text">ليس لديك حساب؟ <span class="switch-link" onclick="toggleAuth('register')">إنشاء حساب جديد</span></p>
+    </div>
+
+    <!-- 2️⃣ كارت إنشاء حساب جديد (Sign Up) -->
+    <div class="auth-container" id="registerCard" style="display: none;">
+        <h2>إنشاء حساب جديد</h2>
+        <form id="registerForm">
+            <div class="input-group">
+                <label for="regEmail">البريد الإلكتروني</label>
+                <div class="input-wrapper">
+                    <input type="email" id="regEmail" placeholder="مثال: student@email.com" required>
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+            </div>
+            <div class="input-group">
+                <label for="regPassword">كلمة المرور</label>
+                <div class="input-wrapper">
+                    <input type="password" id="regPassword" placeholder="اختر كلمة مرور قوية" required>
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+            </div>
+            <div id="regMessage" class="message"></div>
+            <button type="submit" class="submit-btn">تسجيل حساب جديد</button>
+        </form>
+        <p class="switch-text">لديك حساب بالفعل؟ <span class="switch-link" onclick="toggleAuth('login')">تسجيل الدخول</span></p>
+    </div>
+
+    <!-- 3️⃣ كارت المنصة الداخلي بعد الدخول -->
+    <div class="dashboard-container" id="dashboardCard">
+        <h2>مرحبا بك في منصة مستر احمد ثابت </h2>
+        <p style="font-size: 20px; margin-top: 10px;">جاهز لتأمين درجتك؟ 🚀</p>
+        <p class="user-email" id="userDisplay"></p>
+        <p style="color: rgba(255,255,255,0.7); margin-bottom: 20px;">تم تسجيل دخولك بنجاح.</p>
+        <button class="logout-btn" id="logoutBtn">تسجيل الخروج</button>
+    </div>
+
+    <!-- 🌟 الـ JavaScript للتحكم الذكي بالنظام 🌟 -->
+    <script>
+        // جلب العناصر
+        const loginCard = document.getElementById('loginCard');
+        const registerCard = document.getElementById('registerCard');
+        const dashboardCard = document.getElementById('dashboardCard');
+        
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        
+        const loginError = document.getElementById('loginError');
+        const regMessage = document.getElementById('regMessage');
+        const userDisplay = document.getElementById('userDisplay');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        // دالة التبديل بين كارت الدخول وكارت التسجيل
+        function toggleAuth(mode) {
+            loginError.style.display = 'none';
+            regMessage.style.display = 'none';
+            if(mode === 'register') {
+                loginCard.style.display = 'none';
+                registerCard.style.display = 'block';
+            } else {
+                registerCard.style.display = 'none';
+                loginCard.style.display = 'block';
+            }
+        }
+
+        // 🔍 1. الفحص التلقائي عند فتح الصفحة (هل المستخدم مسجل دخول؟)
+        const activeUser = localStorage.getItem('activeUser');
+        if (activeUser) {
+            showDashboard(activeUser);
+        }
+
+        // 📥 2. معالجة إنشاء الحساب الجديد (Sign Up)
+        registerForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+
+            // جلب الحسابات القديمة أو إنشاء مصفوفة فارغة
+            let users = JSON.parse(localStorage.getItem('platformUsers')) || {};
+
+            // التحقق إذا كان البريد مسجل مسبقاً
+            if (users[email]) {
+                regMessage.textContent = "هذا البريد مسجل بالفعل! توجه لتسجيل الدخول.";
+                regMessage.className = "message error-msg";
+                regMessage.style.display = "block";
+                return;
+            }
+
+            // حفظ الحساب الجديد في قاعدة بيانات المتصفح
+            users[email] = password;
+            localStorage.setItem('platformUsers', JSON.stringify(users));
+
+            // إظهار رسالة نجاح والتحويل التلقائي لصفحة الدخول
+            regMessage.textContent = "تم إنشاء الحساب بنجاح! جاري تحويلك...";
+            regMessage.className = "message success-msg";
+            regMessage.style.display = "block";
+            
+            setTimeout(() => {
+                registerForm.reset();
+                toggleAuth('login');
+                document.getElementById('loginEmail').value = email; // وضع الإيميل تلقائياً لتسهيل الدخول
+            }, 2000);
+        });
+
+        // 🔑 3. معالجة تسجيل الدخول (Sign In)
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            // جلب قائمة المستخدمين المسجلين
+            let users = JSON.parse(localStorage.getItem('platformUsers')) || {};
+
+            // التحقق من صحة البيانات
+            if (!users[email]) {
+                loginError.textContent = "هذا الحساب غير موجود، يرجى إنشاء حساب أولاً.";
+                loginError.style.display = "block";
+            } else if (users[email] !== password) {
+                loginError.textContent = "كلمة المرور غير صحيحة، حاول مجدداً.";
+                loginError.style.display = "block";
+            } else {
+                // إذا كانت البيانات صحيحة، يتم حفظ الجلسة المفتوحة والدخول
+                localStorage.setItem('activeUser', email);
+                showDashboard(email);
+            }
+        });
+
+        // 📤 4. تسجيل الخروج
+        logoutBtn.addEventListener('click', function() {
+            localStorage.removeItem('activeUser');
+            dashboardCard.style.display = 'none';
+            loginCard.style.display = 'block';
+            loginForm.reset();
+        });
+
+        // دالة عرض لوحة التحكم الشخصية
+        function showDashboard(email) {
+            loginCard.style.display = 'none';
+            registerCard.style.display = 'none';
+            dashboardCard.style.display = 'block';
+            userDisplay.textContent = email;
+        }
+    </script>
+</body>
+</html>
